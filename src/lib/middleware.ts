@@ -30,7 +30,6 @@ export const gd = new Elysia()
                 secret: t.Literal(Secrets[name])
             })
         }),
-
         requiresAccount: (enabled: true) => ({
             async resolve({ body, status }) {
                 const { accountID, gjp2 } = body as Credentials;
@@ -45,7 +44,6 @@ export const gd = new Elysia()
                 gjp2: t.String()
             })
         }),
-
         optionalAccount: (enabled: true) => ({
             async resolve({ body }) {
                 const { accountID, gjp2 } = body as Credentials;

@@ -26,6 +26,7 @@ export const updateGJDesc20 = new Elysia()
             
             return result.length ? 1 : -1;
         } catch(error) {
+            console.error(error);
             return -1;
         }
     }, {

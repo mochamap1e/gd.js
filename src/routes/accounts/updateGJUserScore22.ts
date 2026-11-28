@@ -21,6 +21,7 @@ export const updateGJUserScore22 = new Elysia()
             
             return account.id;
         } catch(error) {
+            console.error(error);
             return -1;
         }
     }, {

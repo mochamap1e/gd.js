@@ -36,8 +36,8 @@ export const getGJUserInfo20 = new Elysia()
                     24, account.bird,
                     25, account.dart,
                     26, account.robot,
-                    28, account.glow,
-                    29, true,
+                    28, Number(account.glow_enabled),
+                    29, 1,
                     30, 0, // TEMP GLOBAL RANK
                     31, 0, // TEMP FRIEND STATE
                     43, account.spider,
@@ -47,7 +47,7 @@ export const getGJUserInfo20 = new Elysia()
                     48, account.explosion,
                     49, account.mod,
                     50, account.comment_history_state,
-                    51, account.color3,
+                    51, account.glow_color,
                     52, account.moons,
                     53, account.swing,
                     54, account.jetpack,
@@ -57,10 +57,10 @@ export const getGJUserInfo20 = new Elysia()
                     58, account.discord,
                     59, account.instagram,
                     60, account.tiktok,
-                    61, "", // TEMP CUSTOM
+                    61, account.custom,
                     62, account.group_state,
                     67, 0, // TEMP FOLLOWERS
-                    69, false // TEMP ISFOLLOWING
+                    69, Number(false) // TEMP ISFOLLOWING
                 ].join(":");
             } else {
                 return -1;

@@ -20,6 +20,7 @@ export const syncGJAccountNew = new Elysia()
                 return -1;
             }
         } catch(error) {
+            console.error(error);
             return -1;
         }
     }, {

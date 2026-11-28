@@ -13,6 +13,8 @@ export const config = new Conf({
         port: 3000,
         db_url: "postgres://{username}:{password}@localhost:5432/gd",
         gdps_name: "Example GDPS",
+        gdps_motd: "Example MOTD",
+        gdps_icon: "https://raw.githubusercontent.com/Kingminer7/gdps-switcher/refs/heads/main/resources/gdlogo.png",
         gdps_url: "https://yourgdps.com",
         cdn_url: "https://geometrydashfiles.b-cdn.net",
         require_account_activation: false,

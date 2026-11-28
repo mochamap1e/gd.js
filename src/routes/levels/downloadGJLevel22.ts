@@ -40,6 +40,7 @@ export const downloadGJLevel22 = new Elysia()
                 return -1;
             }
         } catch(error) {
+            console.error(error);
             return -1;
         }
     }, {

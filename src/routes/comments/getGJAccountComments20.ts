@@ -44,6 +44,7 @@ export const getGJAccountComments20 = new Elysia()
 
             return [commentObjects.join("|"), pageInfo].join("#");
         } catch(error) {
+            console.error(error);
             return -1;
         }
     }, {

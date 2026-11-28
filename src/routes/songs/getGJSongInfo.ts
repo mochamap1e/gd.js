@@ -9,7 +9,7 @@ export const getGJSongInfo = new Elysia()
 
             return response;
         } catch(error) {
-            console.log(error);
+            console.error(error);
             return -1;
         }
     });
