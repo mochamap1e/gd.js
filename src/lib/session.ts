@@ -1,18 +1,27 @@
-import { REGISTER_SESSION_LENGTH } from "@server/constants";
+import { REGISTER_SESSION_CHARS, REGISTER_SESSION_LENGTH } from "@server/constants";
 
-export const registerSessions: RegisterSession[] = [];
+import { redis } from "@server/lib/redis";
+import { generateHex } from "@server/lib/text";
 
-export function deleteSession(token: string) {
-    const index = registerSessions.findIndex(session => session.token === token);
-    if (index !== -1) registerSessions.splice(index, 1);
+const key = (token: string) => { return `session:${token}`; }
+
+export async function createSession() {
+    const token = generateHex(REGISTER_SESSION_CHARS);
+    
+    await redis.set(key(token), "1", {
+        expiration: {
+            type: "EX",
+            value: REGISTER_SESSION_LENGTH
+        }
+    });
+
+    return token;
 }
 
-setInterval(() => {
-    const now = Date.now();
+export async function deleteSession(token: string) {
+    return redis.del(key(token));
+}
 
-    for (let i = registerSessions.length - 1; i >= 0; i--) {
-        if (now - registerSessions[i]!.timestamp >= REGISTER_SESSION_LENGTH) {
-            registerSessions.splice(i, 1);
-        }
-    }
-}, 10 * 1000); // 10 seconds
+export async function isValidSession(token: string) {
+    return (await redis.exists(key(token))) === 1;
+}

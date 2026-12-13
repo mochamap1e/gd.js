@@ -16,7 +16,7 @@ import { gd } from "@server/lib/middleware";
 import { db } from "@server/db/client";
 import { accounts } from "@server/db/schema";
 
-import { registerSessions, deleteSession } from "@server/lib/session";
+import { deleteSession, isValidSession } from "@server/lib/session";
 import { generateHex, generateGJP2 } from "@server/lib/text";
 
 import { ValueErrorType } from "@sinclair/typebox/errors";
@@ -29,11 +29,9 @@ const resend = accountActivationEnabled ?
 export const registerGJAccount = new Elysia()
     .use(gd)
     .post("/accounts/registerGJAccount.php", async ({ body }) => {
-        const session = registerSessions.find(session => session.token === body.rsession);
+        if (!(await isValidSession(body.rsession))) { return -1; };
 
-        if (!session) { return -1; };
-
-        deleteSession(session.token);
+        await deleteSession(body.rsession);
 
         const { userName: username, password, email } = body;
         const token = generateHex(ACTIVATION_TOKEN_CHARS);

@@ -74,6 +74,7 @@ export const levels = pgTable("levels", { // INCOMPLETE
     description: text(),
     version: integer().notNull(),
     game_version: integer().notNull(),
+    binary_version: integer(),
     length: integer().notNull(),
     original: integer(),
     coins: integer().notNull(),
@@ -87,6 +88,7 @@ export const levels = pgTable("levels", { // INCOMPLETE
     editor_time_prev: integer(),
     replay_string: text(),
     capacity_string: text(),
+    build_stats_string: text(),
     
     // sound data
     audio_track: integer().notNull(),
