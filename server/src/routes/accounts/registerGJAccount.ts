@@ -7,7 +7,6 @@ import {
     USERNAME_MAX_LENGTH,
     PASSWORD_MIN_LENGTH,
     PASSWORD_MAX_LENGTH,
-    REGISTER_SESSION_CHARS,
     ACTIVATION_TOKEN_CHARS
 } from "@server/constants";
 import { config } from "@server/lib/config";
@@ -16,7 +15,6 @@ import { gd } from "@server/lib/middleware";
 import { db } from "@server/db/client";
 import { accounts } from "@server/db/schema";
 
-import { deleteSession, isValidSession } from "@server/lib/session";
 import { generateHex, generateGJP2 } from "@server/lib/text";
 
 import { ValueErrorType } from "@sinclair/typebox/errors";
@@ -29,10 +27,6 @@ const resend = accountActivationEnabled ?
 export const registerGJAccount = new Elysia()
     .use(gd)
     .post("/accounts/registerGJAccount.php", async ({ body }) => {
-        if (!(await isValidSession(body.rsession))) { return -1; };
-
-        await deleteSession(body.rsession);
-
         const { userName: username, password, email } = body;
         const token = generateHex(ACTIVATION_TOKEN_CHARS);
 
@@ -95,10 +89,6 @@ export const registerGJAccount = new Elysia()
             email: t.String({
                 pattern: "^[A-Za-z0-9]+(?:[._-][A-Za-z0-9]+)*@[A-Za-z0-9]+(?:[.-][A-Za-z0-9]+)*\\.[A-Za-z]{2,}$",
                 maxLength: 50
-            }),
-            rsession: t.String({
-                minLength: REGISTER_SESSION_CHARS,
-                maxLength: REGISTER_SESSION_CHARS
             })
         }),
         error: ({ code, error }) => {

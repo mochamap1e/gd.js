@@ -12,7 +12,6 @@ export const config = new Conf({
         host: "0.0.0.0",
         port: 3000,
         db_url: "postgres://{username}:{password}@localhost:5432/gd",
-        redis_url: "redis://localhost:6379",
         gdps_name: "Example GDPS",
         gdps_motd: "Example MOTD",
         gdps_icon: "https://raw.githubusercontent.com/Kingminer7/gdps-switcher/refs/heads/main/resources/gdlogo.png",

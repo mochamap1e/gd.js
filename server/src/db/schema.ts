@@ -6,6 +6,8 @@ const citext = customType<{ data: string }>({
     }
 });
 
+//////////////////// GD ////////////////////
+
 export const accounts = pgTable("accounts", {
     id: integer().primaryKey().generatedByDefaultAsIdentity(),
     username: citext().notNull().unique(),
@@ -121,4 +123,13 @@ export const accountComments = pgTable("account_comments", {
     dislikes: integer().notNull().default(0),
 
     created_at: timestamp().notNull().defaultNow()
+});
+
+//////////////////// PANEL ////////////////////
+
+export const panelSessions = pgTable("panel_sessions", {
+    id: integer().primaryKey().generatedByDefaultAsIdentity(),
+    account: integer().references(() => accounts.id).notNull(),
+    token: text().notNull(),
+    expires_at: timestamp().notNull()
 });

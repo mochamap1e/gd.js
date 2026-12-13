@@ -9,7 +9,7 @@ async function build(target: Bun.Build.CompileTarget) {
             assets: ["./drizzle"],
             ...(target.includes("windows") && {
                 windows: {
-                    icon: "./assets/icon.ico",
+                    icon: "./icon.ico",
                 },
             })
         }

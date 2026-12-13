@@ -7,12 +7,13 @@ import { accounts } from "@server/routes/accounts";
 import { comments } from "@server/routes/comments";
 import { levels } from "@server/routes/levels";
 import { misc } from "@server/routes/misc";
+import { panel } from "@server/routes/panel";
 import { songs } from "@server/routes/songs";
 import { users } from "@server/routes/users";
 
 if (Bun.isStandaloneExecutable) { await runMigration(); }
 
-new Elysia({
+const server = new Elysia({
     serve: {
         hostname: config.get("host")
     }
@@ -32,6 +33,7 @@ new Elysia({
     .use(comments)
     .use(levels)
     .use(misc)
+    .use(panel)
     .use(songs)
     .use(users)
 
@@ -40,3 +42,5 @@ new Elysia({
         config.get("port"),
         ({ hostname, port }) => console.log(`\u{2713} Server running at ${hostname}:${port}`)
     );
+
+export type Server = typeof server;

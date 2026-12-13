@@ -1,5 +1,2 @@
 node_modules/
-drizzle/
-.bun-cache/
 dist/
-*.conf

@@ -1,10 +1,6 @@
 import { Elysia, t } from "elysia";
-import { eq } from "drizzle-orm";
 
 import { gd } from "@server/lib/middleware";
-
-import { db } from "@server/db/client";
-import { accounts } from "@server/db/schema";
 
 export const syncGJAccountNew = new Elysia()
     .use(gd)
