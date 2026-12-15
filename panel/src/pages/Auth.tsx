@@ -5,12 +5,10 @@ import {
     Card,
     CardContent,
     CardDescription,
-    CardFooter,
     CardHeader,
     CardTitle
 } from "@panel/components/ui/Card";
 import { Button } from "@panel/components/ui/Button";
-import { Label } from "@panel/components/ui/Label";
 import { Input } from "@panel/components/ui/Input";
 
 import { api } from "@panel/lib/api";
