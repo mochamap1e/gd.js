@@ -3,3 +3,6 @@
 - add 7d expiring activation links (optional)
 - umm enforce like text limits for example level desc limit is there but like nothing else so far
 - add comment pagination
+
+
+- panel sessions need to be cleaned up when they expire

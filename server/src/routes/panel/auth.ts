@@ -1,5 +1,5 @@
 import { Elysia, t } from "elysia";
-import { eq, and } from "drizzle-orm";
+import { eq, and, gt } from "drizzle-orm";
 
 import { PANEL_SESSION_CHARS, PANEL_SESSION_LENGTH } from "@server/constants";
 
@@ -9,7 +9,9 @@ import { accounts, panelSessions } from "@server/db/schema";
 import { generateHex, generateGJP2 } from "@server/lib/text";
 
 export const auth = new Elysia()
-    .post("/auth", async ({ status, body, cookie: { token } }) => {
+    .post("/login", async ({ status, body, cookie: { token } }) => {
+        if (!token) { return status(401); }
+
         try {
             const [account] = await db
                 .select()
@@ -35,7 +37,7 @@ export const auth = new Elysia()
                         expires_at: expiresAt
                     });
 
-                token?.set({
+                token.set({
                     value: sessionToken,
                     httpOnly: true,
                     secure: process.env.NODE_ENV === "production",
@@ -57,4 +59,43 @@ export const auth = new Elysia()
             username: t.String(),
             password: t.String()
         })
+    })
+    .get("/me", async ({ status, cookie: { token } }) => {
+        if (!token || !token.value) { return status(401); }
+
+        const cookie = token.value as string;
+
+        try {
+            const [result] = await db
+                .select({
+                    session: panelSessions,
+                    account: accounts,
+                })
+                .from(panelSessions)
+                .innerJoin(
+                    accounts,
+                    eq(panelSessions.account, accounts.id)
+                )
+                .where(
+                    and(
+                        eq(panelSessions.token, cookie),
+                        gt(panelSessions.expires_at, new Date())
+                    )
+                )
+                .limit(1);
+
+            if (result) {
+                const account = result.account;
+
+                return {
+                    username: account.username
+                };
+            } else {
+                token.remove();
+                return status(401);
+            }
+        } catch(error) {
+            console.error(error);
+            return status(500);
+        }
     });

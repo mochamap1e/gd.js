@@ -13,7 +13,7 @@ import { Input } from "@panel/components/ui/Input";
 
 import { api } from "@panel/lib/api";
 
-const basicError = "An error occurred";
+const errorMsg = "An error occurred";
 
 export function Auth() {
     const navigate = useNavigate();
@@ -31,17 +31,17 @@ export function Auth() {
         setAuthenticating(true);
 
         try {
-            const response = await api.panel.auth.post({ username, password });
+            const response = await api.panel.login.post({ username, password });
 
             if (response.error) {
-                setError(response.status === 401 ? "Invalid credentials" : basicError);
+                setError(response.status === 401 ? "Invalid credentials" : errorMsg);
                 return;
             }
 
             setError(null);
             navigate("/");
         } catch {
-            setError(basicError);
+            setError(errorMsg);
         } finally {
             setAuthenticating(false);
         }

@@ -2,7 +2,11 @@ import { createRoot } from "react-dom/client"
 import { createBrowserRouter } from "react-router";
 import { RouterProvider } from "react-router/dom";
 
+import { AuthProvider } from "@panel/context/AuthContext";
+
 import { Page } from "@panel/components/Page";
+import { Home } from "@panel/pages/Home";
+import { DailyLevel } from "@panel/pages/DailyLevel";
 import { Auth } from "@panel/pages/Auth";
 
 import "@panel/styles.css";
@@ -10,17 +14,25 @@ import "@panel/styles.css";
 const router = createBrowserRouter([
     {
         path: "/",
-        element: <Page/>,
+        element: (
+            <AuthProvider>
+                <Page/>
+            </AuthProvider>
+        ),
         children: [
             {
                 index: true,
-                element: <h1>Hello world</h1>
+                element: <Home/>
             },
             {
-                path: "auth",
-                element: <Auth/>
+                path: "/daily",
+                element: <DailyLevel/>
             }
         ]
+    },
+    {
+        path: "/auth",
+        element: <Auth/>
     }
 ]);
 

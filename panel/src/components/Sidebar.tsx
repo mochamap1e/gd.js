@@ -1,5 +1,5 @@
-import { Home, Settings } from "lucide-react";
-import { Link } from "react-router";
+import { Home, RotateCw, SquareArrowLeftExit } from "lucide-react";
+import { Link, useLocation } from "react-router";
 
 import {
     Sidebar,
@@ -14,10 +14,12 @@ import {
 
 const navItems = [
     { text: "Home", url: "/", icon: Home },
-    { text: "Settings", url: "/settings", icon: Settings },
+    { text: "Daily Level", url: "/daily", icon: RotateCw }
 ];
 
 export function AppSidebar() {
+    const location = useLocation();
+
     return (
         <Sidebar>
             <SidebarHeader>
@@ -32,13 +34,19 @@ export function AppSidebar() {
                                     <SidebarMenuButton
                                         render={<Link to={item.url}/>}
                                         isActive={location.pathname === item.url}
-                                        tooltip={item.text}
                                     >
                                         <item.icon/>
                                         <span>{item.text}</span>
                                     </SidebarMenuButton>
                                 </SidebarMenuItem>
                             ))}
+
+                            <SidebarMenuItem>
+                                <SidebarMenuButton>
+                                    <SquareArrowLeftExit/>
+                                    <span>Sign out</span>
+                                </SidebarMenuButton>
+                            </SidebarMenuItem>
                         </SidebarMenu>
                     </SidebarGroupContent>
                 </SidebarGroup>
