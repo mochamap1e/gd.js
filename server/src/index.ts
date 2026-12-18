@@ -8,6 +8,7 @@ import { comments } from "@server/routes/comments";
 import { levels } from "@server/routes/levels";
 import { misc } from "@server/routes/misc";
 import { panel } from "@server/routes/panel";
+import { social } from "@server/routes/social";
 import { songs } from "@server/routes/songs";
 import { users } from "@server/routes/users";
 
@@ -34,6 +35,7 @@ const server = new Elysia({
     .use(levels)
     .use(misc)
     .use(panel)
+    .use(social)
     .use(songs)
     .use(users)
 

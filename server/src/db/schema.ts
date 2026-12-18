@@ -125,6 +125,17 @@ export const accountComments = pgTable("account_comments", {
     created_at: timestamp().notNull().defaultNow()
 });
 
+export const friendRequests = pgTable("friend_requests", {
+    id: integer().primaryKey().generatedByDefaultAsIdentity(),
+
+    from: integer().references(() => accounts.id).notNull(),
+    to: integer().references(() => accounts.id).notNull(),
+
+    message: integer().notNull(),
+
+    created_at: timestamp().notNull().defaultNow()
+});
+
 //////////////////// PANEL ////////////////////
 
 export const panelSessions = pgTable("panel_sessions", {
